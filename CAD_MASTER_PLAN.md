@@ -1,4 +1,4 @@
-# KINETIC CAD — Master Architecture, Design Direction & Implementation Prompt (Native Desktop App + Download Site)
+# confid.cad — Master Architecture, Design Direction & Implementation Prompt (Native Desktop App + Download Site)
 
 > **КРИТИЧЕСКОЕ ТРЕБОВАНИЕ №1 (НЕ ВЕБ-САЙТ, А НАТИВНОЕ ДЕСКТОПНОЕ ПРИЛОЖЕНИЕ):**
 > Основной продукт — это **НЕ веб-сайт и НЕ облачная браузерная вкладка**, а **полноценное нативное настольное приложение (Native Desktop Application)** с компилируемым многопоточным ядром на **Rust + C++20 (OpenCascade / OCCT + 2D Geometric Constraint Solver)** и нативной десктопной оболочкой **Tauri v2**, собираемое в автономные установщики для **Windows 10/11 (`.exe` / `.msi`), macOS (`.dmg` Universal Apple Silicon & Intel) и Linux (`.deb` / `.AppImage`)**.
