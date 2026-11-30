@@ -1,0 +1,23 @@
+[package]
+name = "cad-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "confid.cad — Native Cross-Platform B-Rep 3D CAD Desktop Application"
+
+[build-dependencies]
+tauri-build = { version = "2.1", features = [] }
+
+[dependencies]
+cad-solver = { path = "../cad-solver" }
+cad-generators = { path = "../cad-generators" }
+cad-kernel-cpp = { path = "../cad-kernel-cpp" }
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.4", features = [] }
+tauri-plugin-dialog = "2.2"
+tauri-plugin-fs = "2.2"
+tauri-plugin-shell = "2.2"
+tauri-plugin-updater = "2.6"
+tauri-plugin-process = "2.2"

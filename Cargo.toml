@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cad-solver",
+    "crates/cad-generators",
+    "crates/cad-kernel-cpp",
+    "crates/cad-desktop",
+]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/danilka-revin/ploter_a1"
+authors = ["confid.cad Engineering"]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+rayon = "1.10"
+bytemuck = { version = "1.20", features = ["derive"] }

@@ -28,7 +28,7 @@
 В отличие от браузерных CAD на медленном однопоточном WebAssembly, здесь геометрическое ядро компилируется **в машинный код целевой ОС (x86_64 / ARM64)** без ограничений памяти браузера (никакого лимита 2–4 ГБ WASM heap!):
 
 ```text
-ploter_a1/ (Kinetic CAD Monorepo)
+ploter_a1/ (confid.cad Monorepo)
 ├── crates/
 │   ├── cad-kernel-cpp/          # C++20 статический/динамический слой над OpenCascade (OCCT 7.8)
 │   │   ├── brep_ops.cpp         # Fillet (G1/G2), Chamfer, Shell, Loft, Sweep, Pipe, Draft, Split
@@ -182,7 +182,7 @@ ploter_a1/ (Kinetic CAD Monorepo)
 - **2D Чертёж (ГОСТ / ISO):** Генерация векторных ортогональных видов и разрезов через нативный **OpenCascade HLR**, рамка и основная надпись (штамп по **ГОСТ 2.104 ЕСКД** или **ISO 7200** с автозаполнением названия детали, материала, массы и масштаба!), нанесение размеров, осевых линий и экспорт в **DXF** (для ЧПУ/лазера/плоттера), **SVG** и **PDF**.
 
 ### 7. Отдельный промо-сайт скачивания (`apps/download-site`)
-- Построен строго по канонам **Unslop** для лендингов: предметная инженерная сцена в первом экране, интерактивный 3D-узел, автоопределение ОС посетителя и кнопки скачивания нативных сборок (`KineticCAD-Setup-x64.exe`, `KineticCAD-Universal.dmg`, `KineticCAD-x86_64.AppImage`), таблица сравнения возможностей и системных требований.
+- Построен строго по канонам **Unslop** для лендингов: предметная инженерная сцена в первом экране, интерактивный 3D-узел, автоопределение ОС посетителя и кнопки скачивания нативных сборок (`confid.cad-Setup-x64.exe`, `confid.cad-Universal.dmg`, `confid.cad-x86_64.AppImage`), таблица сравнения возможностей и системных требований.
 
 ### 8. Установка в 1 клик (Zero-Touch Bootstrap) и Автообновление с GitHub
 Пользователь или инженер не должен руками ставить компиляторы, SDK, WebView2, искать библиотеки по сайтам или собирать проект вручную:
@@ -193,7 +193,7 @@ ploter_a1/ (Kinetic CAD Monorepo)
 
 2. **Установка с минимальным вмешательством («Скачал / запустил один скрипт — всё поставилось само»):**
    - **Для готовых релизов (End-User Zero-Setup):**
-     - **Windows 10/11:** Автономный NSIS-установщик `KineticCAD-Setup-x64.exe` — сам тихо проверяет и докачивает `Microsoft Edge WebView2 Runtime` и `VC++ Redistributable` (если их нет на чистой Windows), прописывает ассоциации `.kcad / .step / .stp / .stl` и создаёт ярлык на Рабочем столе и в меню «Пуск».
+     - **Windows 10/11:** Автономный NSIS-установщик `confid.cad-Setup-x64.exe` — сам тихо проверяет и докачивает `Microsoft Edge WebView2 Runtime` и `VC++ Redistributable` (если их нет на чистой Windows), прописывает ассоциации `.kcad / .step / .stp / .stl` и создаёт ярлык на Рабочем столе и в меню «Пуск».
      - **Linux:** Самодостаточный `AppImage` (не требует установки вообще) + `.deb` пакет, автоматически подтягивающий системные зависимости `apt`.
      - **macOS:** Универсальный `.dmg` (Apple Silicon + Intel) с перетаскиванием в `Applications`.
    - **Для установки прямо из GitHub-репозитория в 1 клик (Bootstrap-установщики в корне проекта):**
@@ -206,7 +206,7 @@ ploter_a1/ (Kinetic CAD Monorepo)
 ## 6. Мастер-Промпт для реализации (Copy-Paste Ready Blueprint)
 
 ```markdown
-# MASTER IMPLEMENTATION PROMPT: KINETIC CAD — Native Cross-Platform Desktop B-Rep CAD (Rust + C++20 OpenCascade + Tauri v2)
+# MASTER IMPLEMENTATION PROMPT: confid.cad — Native Cross-Platform Desktop B-Rep CAD (Rust + C++20 OpenCascade + Tauri v2)
 
 CRITICAL REQUIREMENT: DO NOT build a web-only SaaS or browser-bound toy. Build a REAL NATIVE DESKTOP APPLICATION compiled to standalone installers for Windows (.exe / .msi), macOS (.dmg Universal), and Linux (.deb / .AppImage) using a Rust + C++20 OpenCascade (OCCT) multi-threaded backend and a Tauri v2 frameless native desktop shell, accompanied by a separate `apps/download-site` product page for downloading the native installers.
 

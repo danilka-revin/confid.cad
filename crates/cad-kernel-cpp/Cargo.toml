@@ -1,0 +1,13 @@
+[package]
+name = "cad-kernel-cpp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+links = "confid_brep_cpp"
+
+[dependencies]
+serde.workspace = true
+bytemuck.workspace = true
+
+[build-dependencies]
+cc = "1.2"

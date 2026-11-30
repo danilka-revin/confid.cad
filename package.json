@@ -1,0 +1,24 @@
+{
+  "name": "confid-cad-monorepo",
+  "version": "0.4.0",
+  "private": true,
+  "description": "confid.cad — Native Cross-Platform B-Rep 3D CAD Desktop Application (Rust + C++20 OpenCascade + Tauri v2) & Installer Download Site",
+  "workspaces": [
+    "apps/studio-ui",
+    "apps/download-site"
+  ],
+  "scripts": {
+    "dev": "npm --workspace apps/studio-ui run dev",
+    "dev:site": "npm --workspace apps/download-site run dev",
+    "build": "npm --workspace apps/studio-ui run build && npm --workspace apps/download-site run build",
+    "build:studio": "npm --workspace apps/studio-ui run build",
+    "build:site": "npm --workspace apps/download-site run build",
+    "typecheck": "npm --workspace apps/studio-ui run typecheck && npm --workspace apps/download-site run typecheck",
+    "test": "npm --workspace apps/studio-ui run test",
+    "tauri:dev": "cargo tauri dev --manifest-path crates/cad-desktop/Cargo.toml",
+    "tauri:build": "cargo tauri build --manifest-path crates/cad-desktop/Cargo.toml"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

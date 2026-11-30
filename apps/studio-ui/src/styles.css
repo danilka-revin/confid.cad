@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/*
+  confid.cad — Unslop Design System (Damir Sokolovsky CC BY 4.0)
+  Character: exact, tactile, calm.
+  World: anodized graphite aluminum, blued tool steel, and warm drafting vellum.
+  Strict 4px rhythm. Zero neon, zero purple-blue gradients, zero visual slop.
+*/
+
+:root,
+[data-theme="dark"] {
+  --bg-deepest: #0f0f10;
+  --bg-viewport: #141415;
+  --bg-island: rgba(25, 25, 27, 0.94);
+  --bg-island-solid: #19191b;
+  --bg-raised: #232325;
+  --bg-raised-hover: #2b2b2e;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --border-strong: rgba(237, 237, 237, 0.15);
+  --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --accent: #f59e0b;
+  --accent-ink: #120d02;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-border: rgba(245, 158, 11, 0.42);
+  --positive: #4cc38a;
+  --negative: #e5484d;
+  --shadow-island: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --grid-major: #2a2a2e;
+  --grid-minor: #1d1d20;
+}
+
+[data-theme="light"] {
+  --bg-deepest: #efe9df;
+  --bg-viewport: #f7f4ee;
+  --bg-island: rgba(253, 251, 247, 0.95);
+  --bg-island-solid: #fdfbf7;
+  --bg-raised: #e8e1d5;
+  --bg-raised-hover: #dfd6c7;
+  --border-hairline: rgba(31, 27, 22, 0.09);
+  --border-strong: rgba(31, 27, 22, 0.18);
+  --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --text-primary: #1f1b16;
+  --text-secondary: #5e554a;
+  --text-muted: #7b7266;
+  --accent: #b45309;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --accent-border: rgba(180, 83, 9, 0.38);
+  --positive: #16a34a;
+  --negative: #dc2626;
+  --shadow-island: 0 8px 24px rgba(31, 27, 22, 0.09);
+  --grid-major: #d6cfc2;
+  --grid-minor: #eae4d9;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-viewport);
+  color: var(--text-primary);
+  font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tactile-island {
+  background: var(--bg-island);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--bevel-top), var(--shadow-island);
+  backdrop-filter: blur(10px);
+}
+
+.tactile-card {
+  background: var(--bg-island-solid);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--bevel-top);
+}
+
+.tactile-control {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--bevel-top);
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+    transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tactile-control:hover {
+  background: var(--bg-raised-hover);
+  border-color: var(--border-strong);
+}
+
+.tactile-control:active {
+  transform: scale(0.985);
+}
+
+/* Signature mechanical keycap that physically depresses 1px when pressed */
+.mech-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", "Geist Mono", monospace;
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  background: var(--bg-deepest);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 var(--border-strong);
+  transition: transform 75ms cubic-bezier(0.2, 0, 0, 1),
+    color 100ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mech-keycap[data-pressed="true"] {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 transparent;
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+/* Quiet custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
