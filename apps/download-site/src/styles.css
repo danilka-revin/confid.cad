@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #12110f;
+  --bg-card: #191816;
+  --bg-raised: #24221f;
+  --border-hairline: rgba(239, 233, 222, 0.08);
+  --text-primary: #efe9de;
+  --text-secondary: #aaa398;
+  --text-muted: #8a847a;
+  --accent: #f59e0b;
+  --accent-ink: #120d02;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: "JetBrains Mono", "Geist Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+out/
+target/
+coverage/
+.vite/
+.turbo/
+.cache/
+.playwright-cli/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Local runtime & crash recovery backups
+.kcad-recovery/
+*.log
+npm-debug.log*
+
+# Tauri / Rust generated icons or keys
+crates/cad-desktop/gen/
+*.sig

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "confid.cad",
+  "version": "0.4.0",
+  "identifier": "cad.confid.desktop",
+  "build": {
+    "beforeDevCommand": "npm --workspace apps/studio-ui run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm --workspace apps/studio-ui run build",
+    "frontendDist": "../../apps/studio-ui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "confid.cad — Precision B-Rep Studio",
+        "width": 1520,
+        "height": 940,
+        "minWidth": 1120,
+        "minHeight": 720,
+        "decorations": false,
+        "resizable": true,
+        "center": true,
+        "backgroundColor": "#0f0f10"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "fileAssociations": [
+      {
+        "ext": ["kcad", "ccad"],
+        "name": "confid.cad Parametric Document",
+        "description": "confid.cad Native Project",
+        "role": "Editor"
+      },
+      {
+        "ext": ["step", "stp"],
+        "name": "ISO 10303 STEP B-Rep Solid",
+        "description": "STEP 3D CAD Model",
+        "role": "Editor"
+      },
+      {
+        "ext": ["stl"],
+        "name": "Stereolithography 3D Print Mesh",
+        "description": "STL 3D Mesh",
+        "role": "Editor"
+      }
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/danilka-revin/ploter_a1/releases/latest/download/latest.json"
+      ],
+      "pubkey": ""
+    }
+  }
+}
